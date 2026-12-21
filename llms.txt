@@ -1,0 +1,37 @@
+# Reinsurance Strategy Engine by Viscous Time Technologies
+
+> Reinsurance optimisation software for insurers, MGAs and captives. It compares the current reinsurance programme with quota share and excess-of-loss alternatives on one yearly figure, the combined cost: net reinsurance cost (premium and reinstatement premiums, less commission and expected recoveries) plus the cost of the capital the insurer still has to hold. It works from the insurer's own large-loss history or from a cat model year loss table (YELT).
+
+## What it does
+
+- Ranks the insurer's current programme, the alternatives it or its broker propose, and indicative towers the engine builds at standard return periods, all simulated and priced the same way.
+- Shows the capital each programme requires at the chosen level (for example 1-in-200, as value at risk or tail value at risk), with checks against risk appetite and available capital, and draws the efficient frontier of capital held against combined cost.
+- Prices indicative layers from the insurer's own quotes, layer by layer; indicative prices are always labelled as such and are not offers.
+- Plans seasonal buying of large-loss cover quarter by quarter, following market prices and the losses already incurred.
+- Supports quota share with commission, per-risk excess of loss, per-event excess of loss with reinstatements and aggregate excess of loss.
+- The simulated tail is checked against an exact calculation; the same workbook always gives the same figures.
+- Results come as a PDF programme review and a CSV of every programme's figures.
+
+## Where it fits
+
+- Works alongside catastrophe models (such as Moody's RMS or Verisk) and capital platforms (such as Igloo or ReMetrica): it takes their year loss tables, or the insurer's claims history, and answers the buying question on top. No affiliation with these vendors is implied.
+
+## Example (fictional property insurer built from public NOAA billion-dollar disaster data, sample quotes)
+
+- Recommended programme (quota share 20% plus tower): 19% lower combined yearly cost than the current tower (211.6 against 262.4, USD millions).
+- Capital held at 1-in-200: 517 against 646 (20% less), within the insurer's risk appetite.
+- Seasonal buying plan: 4.4% lower expected cost of large-loss cover than buying the best fixed cover once a year.
+- A full review of 200,000 simulated years and every programme takes about 5 seconds.
+
+## Who it is for
+
+- Chief risk officers, reinsurance buyers and actuarial teams at insurers, MGAs and captives, and reinsurance brokers.
+
+## Trial and contact
+
+- Free 14-day hosted trial with up to 10 programme reviews on the insurer's own data, using one Excel workbook. Trials are requested by e-mail; each company receives its own access key.
+- Portfolio-level figures only (no policyholder names or personal data); files are deleted when the trial ends.
+- Pilots and licences are quoted on request.
+- Product page: https://reinsurance.vtt-tech.com/
+- Company: https://vtt-tech.com/
+- Contact: info.reinsurance@vtt-tech.com

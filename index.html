@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinsurance Strategy Engine: reinsurance optimisation for insurers</title>
+<meta name="description" content="Reinsurance optimisation software for insurers, MGAs and captives: compares your current programme with quota share and excess-of-loss alternatives on combined cost (reinsurance cost plus cost of capital), builds indicative towers from your quotes and plans seasonal buying. Works from your loss history or cat model YELT. Free 14-day trial.">
+<link rel="canonical" href="https://reinsurance.vtt-tech.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Viscous Time Technologies">
+<meta property="og:url" content="https://reinsurance.vtt-tech.com/">
+<meta property="og:title" content="Reinsurance Strategy Engine by Viscous Time Technologies">
+<meta property="og:description" content="Find the reinsurance programme that costs least in total: premium, recoveries and the capital you still hold, on one scale. Free 14-day trial on your own data.">
+<meta property="og:image" content="https://reinsurance.vtt-tech.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reinsurance Strategy Engine by Viscous Time Technologies: the programme that costs least in total">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://reinsurance.vtt-tech.com/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vtt-tech.com/#org","name":"Viscous Time Technologies","url":"https://vtt-tech.com/","sameAs":["https://www.youtube.com/@ViscousTimeTech"],"founder":{"@id":"https://vtt-tech.com/#raoul"}},{"@type":"Person","@id":"https://vtt-tech.com/#raoul","name":"Raoul Bianchetti","jobTitle":"Founder and Inventor","url":"https://vtt-tech.com/contact","sameAs":["https://orcid.org/0009-0001-4217-9438"],"worksFor":{"@id":"https://vtt-tech.com/#org"}},{"@type":"WebPage","@id":"https://reinsurance.vtt-tech.com/","url":"https://reinsurance.vtt-tech.com/","name":"Reinsurance Strategy Engine by Viscous Time Technologies","publisher":{"@id":"https://vtt-tech.com/#org"},"inLanguage":"en","about":{"@id":"https://reinsurance.vtt-tech.com/#software"}},{"@type":"SoftwareApplication","@id":"https://reinsurance.vtt-tech.com/#software","name":"Reinsurance Strategy Engine by Viscous Time Technologies","url":"https://reinsurance.vtt-tech.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Reinsurance optimisation software that compares reinsurance programmes on combined cost (net reinsurance cost plus cost of capital), builds indicative excess-of-loss towers priced from the insurer's own quotes and plans seasonal buying.","keywords":"reinsurance optimisation, reinsurance programme design, excess of loss, quota share, catastrophe reinsurance, cost of capital, efficient frontier, year loss table, YELT, reinsurance buying","audience":{"@type":"BusinessAudience","audienceType":"Insurers, MGAs, captives and reinsurance brokers"},"publisher":{"@id":"https://vtt-tech.com/#org"}}]}</script>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(assets/fonts/FiraSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:500;font-display:swap;src:url(assets/fonts/FiraSans-Medium.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:600;font-display:swap;src:url(assets/fonts/FiraSans-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:700;font-display:swap;src:url(assets/fonts/FiraSans-Bold.woff2) format("woff2")}
+:root{
+  --ink:#1F2226;--ink2:#4A515B;--ink3:#6B7380;--page:#F4F5F7;--paper:#FFFFFF;--rule:#D5D9DF;--rule2:#C9CED6;--soft:#F7F8FA;
+  --bar:#2F3640;--slate:#5B6470;--acc:#E8742A;--acc2:#C55A14;--accsoft:#FDEBDD;--ok:#2E7D5B;
+  --sans:"Fira Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--acc2)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;margin:0;color:var(--ink)}
+h2{font-size:36px;line-height:1.18;margin:0 0 14px}
+h3{font-size:20px;line-height:1.3;margin:0 0 6px}
+.kicker{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:3px;background:var(--acc);border-radius:2px}
+.lead{font-size:19.5px;color:var(--ink2);max-width:780px;margin:0 0 26px}
+section{padding:88px 0}
+section.gray{background:var(--page);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+section.dark{background:var(--bar);color:#E6E9ED}
+section.dark h2,section.dark h3{color:#fff}section.dark .lead{color:#C9CED6}section.dark .kicker{color:#F6B486}
+.btn{display:inline-block;border-radius:6px;padding:13px 22px;font:600 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;border:0;white-space:nowrap}
+.btn.primary{background:var(--acc);color:#fff}.btn.primary:hover{background:var(--acc2)}
+.btn.line{background:transparent;color:var(--bar);border:1.5px solid var(--rule2)}.btn.line:hover{border-color:var(--slate)}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bar);color:#fff;border-bottom:4px solid var(--acc)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font-weight:600;font-size:17px;margin-right:auto}
+.brand img{height:32px;display:block}.brand span{padding-left:14px;border-left:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.top nav{display:flex;gap:2px}.top nav a{color:#D3D8DF;text-decoration:none;font-size:15px;padding:7px 10px;border-radius:5px;white-space:nowrap}
+.top nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.top .btn{padding:9px 16px;font-size:15px}
+/* hero */
+.hero{padding:76px 0 0;background:linear-gradient(180deg,#fff 0,#fff 70%,var(--page) 100%);border-bottom:1px solid var(--rule)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:54px;line-height:1.07;margin:0 0 22px;color:var(--bar);font-weight:600}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.hero .lead{font-size:19.5px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.who{color:var(--ink3);font-size:15.5px;margin:22px 0 0}
+.tower{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:22px 22px 16px;box-shadow:0 18px 44px rgba(47,54,64,.10)}
+.tower svg{display:block;width:100%;height:auto}
+.tcap{font-size:13.5px;color:var(--ink3);margin:10px 2px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:64px 0 0;border-top:1px solid var(--rule)}
+.stat{padding:26px 22px 28px 0}.stat+.stat{padding-left:22px;border-left:1px solid var(--rule)}
+.stat b{display:block;font:600 36px/1.05 var(--sans);color:var(--acc2);margin-bottom:8px;letter-spacing:-.02em}
+.stat span{display:block;font-size:15px;color:var(--ink2);line-height:1.45}
+.basis{font-size:14px;color:var(--ink3);margin:0;border-top:1px solid var(--rule);padding:14px 0 26px}
+/* cards */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:26px}
+section.gray .card{background:var(--paper)}
+.card p{margin:8px 0 0;color:var(--ink2);font-size:16px}
+.q{font:600 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin:0 0 12px}
+.card .ans{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px;font-size:15px;color:var(--ink)}
+.card .ans b{color:var(--acc2)}
+/* example */
+.ex{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:30px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:22px 22px 18px}
+.panel h3{font-size:17px;margin:0 0 2px}.panel .sub{font-size:14px;color:var(--ink3);margin:0 0 8px}
+#fr{display:block;width:100%;height:auto}
+#fr .pt{cursor:pointer}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin:6px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pick{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;min-height:96px}
+.pick b{font-size:16px}.pick .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pick .kv div{background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:12.5px;color:var(--ink3)}
+.pick .kv div strong{display:block;font-size:17px;color:var(--ink);font-weight:600}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th{text-align:right;font-weight:600;color:var(--ink3);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:0 8px 10px;border-bottom:2px solid var(--bar)}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left;padding-left:0}
+table.cmp td{padding:12px 8px;border-bottom:1px solid var(--rule);text-align:right}
+table.cmp tr.best td{background:var(--accsoft);font-weight:600}
+table.cmp tr.best td:first-child{box-shadow:inset 3px 0 0 var(--acc);padding-left:10px}
+table.cmp td.tc{font-weight:600;color:var(--acc2)}
+.note{font-size:14px;color:var(--ink3);margin:12px 0 0}
+.season{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.qbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.qb{border:1px solid #475160;border-radius:9px;padding:14px 14px 12px;background:#38414C}
+.qb .ql{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#AEB6C1}
+.qb .qs{font-size:15px;color:#fff;margin:6px 0 10px;min-height:44px;line-height:1.4}
+.qb .meter{height:6px;border-radius:3px;background:#4A5462;overflow:hidden}.qb .meter i{display:block;height:100%;background:var(--acc)}
+.qb .qp{font-size:12.5px;color:#C9CED6;margin-top:6px}
+/* flow */
+.flow svg{display:block;width:100%;height:auto;margin-top:26px}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+.step{position:relative;padding-top:18px;border-top:3px solid var(--bar)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:600 15px/1 var(--sans);color:var(--acc2);display:block;margin-bottom:12px}
+.step p{color:var(--ink2);font-size:16px;margin:6px 0 0}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--rule)}
+.ticks li::before{content:"";position:absolute;left:3px;top:17px;width:13px;height:7px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.ticks b{color:var(--ink)}
+.thumbs{display:flex;gap:14px;margin:0 0 22px}
+.thumbs img{width:31%;max-width:170px;height:auto;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 20px rgba(47,54,64,.14);background:#fff}
+.pill{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--accsoft);color:var(--acc2);border:1px solid #F4C8A6;margin-bottom:12px}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 36px;margin-top:28px}
+.chk>div{display:flex;gap:14px}
+.chk .ic{flex:0 0 34px;height:34px;border-radius:50%;background:#3A434E;border:1px solid #556070;display:flex;align-items:center;justify-content:center}
+.chk .ic::after{content:"";width:12px;height:6px;border-left:2.5px solid #F6B486;border-bottom:2.5px solid #F6B486;transform:rotate(-45deg) translate(1px,-1px)}
+.chk p{margin:4px 0 0;color:#C9CED6;font-size:15.5px}
+/* form */
+form.req{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:28px;box-shadow:0 10px 30px rgba(47,54,64,.06)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.fg .full{grid-column:1/-1}
+form.req label{display:block;font-weight:600;font-size:14.5px;margin:0 0 5px}
+form.req input,form.req select,form.req textarea{width:100%;font:16px/1.4 var(--sans);padding:10px 12px;border:1px solid var(--rule2);border-radius:6px;background:#fff;color:var(--ink)}
+form.req textarea{min-height:88px}
+form.req label.consent{display:flex;gap:10px;font-weight:400;font-size:14.5px;color:var(--ink2)}
+form.req label.consent input{width:auto;margin-top:4px}
+.dnote{font-size:14px;color:var(--ink3);margin:10px 0 0}
+details{border-bottom:1px solid var(--rule);padding:4px 0}
+details summary{cursor:pointer;font-weight:600;font-size:17.5px;padding:14px 0;list-style:none;position:relative;padding-right:34px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:24px;color:var(--acc2);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;color:var(--ink2);max-width:860px}
+footer{background:var(--bar);color:#C9CED6;padding:44px 0 34px;font-size:15px;border-top:4px solid var(--acc)}
+footer a{color:#F6C9A6}
+footer .fl{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer b{color:#fff}
+footer .src{font-size:13px;color:#98A2AE;margin:26px 0 0;border-top:1px solid #475160;padding-top:16px}
+@media (max-width:1000px){
+  .top nav{display:none}.hgrid,.ex,.season,.g2{grid-template-columns:1fr}.g3,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0;padding-left:0}
+  .hero h1{font-size:42px}h2{font-size:30px}.chk{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .brand span{display:none}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .fg{grid-template-columns:1fr}.qbar{grid-template-columns:repeat(2,1fr)}.pick .kv{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:35px}section{padding:64px 0}table.cmp{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo.svg" alt="Viscous Time Technologies" width="123" height="32"><span>Reinsurance Strategy Engine</span></a>
+  <nav aria-label="Sections"><a href="#answers">What it answers</a><a href="#example">Example</a><a href="#how">How it works</a><a href="#review">What you receive</a><a href="#questions">Questions</a></nav>
+  <a class="btn primary" href="#trial">Request a trial</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <p class="kicker">Reinsurance buying for insurers</p>
+      <h1>Find the reinsurance programme that <em>costs least in total.</em></h1>
+      <p class="lead">The Reinsurance Strategy Engine compares your current programme with quota share and excess-of-loss alternatives on one measure: what you pay for reinsurance, net of recoveries, plus the cost of the capital you still have to hold. It works from your own loss history or your cat model's year loss table.</p>
+      <div class="row"><a class="btn primary" href="#trial">Request a 14-day trial</a><a class="btn line" href="#example">See an example</a></div>
+      <p class="who">For chief risk officers, reinsurance buyers and actuarial teams at insurers, MGAs and captives, and the brokers who advise them.</p>
+    </div>
+    <div class="tower" aria-label="Illustration: a reinsurance tower above the retention">
+      <svg viewBox="0 0 520 360" font-family="Fira Sans, system-ui, sans-serif" role="img">
+        <title>Example tower: retention, three excess-of-loss layers and a quota share</title>
+        <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E8742A" stop-opacity=".16"/><stop offset="1" stop-color="#E8742A" stop-opacity=".04"/></linearGradient></defs>
+        <text x="0" y="16" font-size="13" fill="#6B7380" letter-spacing="1.2">SAMPLE INSURER · USD M</text>
+        <text x="520" y="16" font-size="13" fill="#6B7380" text-anchor="end">Recommended programme</text>
+        <g font-size="13.5">
+          <rect x="70" y="40" width="300" height="62" rx="6" fill="url(#lg)" stroke="#E8742A"/><text x="86" y="66" font-weight="600" fill="#1F2226">Layer 4</text><text x="86" y="88" fill="#4A515B">800 xs 1,600</text>
+          <rect x="70" y="108" width="300" height="62" rx="6" fill="url(#lg)" stroke="#E8742A"/><text x="86" y="134" font-weight="600" fill="#1F2226">Layer 3</text><text x="86" y="156" fill="#4A515B">800 xs 800</text>
+          <rect x="70" y="176" width="300" height="50" rx="6" fill="url(#lg)" stroke="#E8742A"/><text x="86" y="197" font-weight="600" fill="#1F2226">Layer 2</text><text x="86" y="216" fill="#4A515B">480 xs 320</text>
+          <rect x="70" y="232" width="300" height="40" rx="6" fill="url(#lg)" stroke="#E8742A"/><text x="86" y="257" font-weight="600" fill="#1F2226">Layer 1 <tspan font-weight="400" fill="#4A515B">· 200 xs 120</tspan></text>
+          <rect x="70" y="278" width="300" height="42" rx="6" fill="#EEF0F3" stroke="#C9CED6"/><text x="86" y="304" font-weight="600" fill="#2F3640">Retention <tspan font-weight="400" fill="#4A515B">· first 120 of each event</tspan></text>
+          <rect x="390" y="40" width="70" height="280" rx="6" fill="#2F3640"/><text x="425" y="176" fill="#fff" font-weight="600" text-anchor="middle" transform="rotate(-90 425 180)">Quota share 20%</text>
+        </g>
+        <g font-size="12.5" fill="#6B7380">
+          <line x1="58" x2="64" y1="40" y2="40" stroke="#9AA2AE"/><text x="52" y="44" text-anchor="end">2,400</text>
+          <line x1="58" x2="64" y1="108" y2="108" stroke="#9AA2AE"/><text x="52" y="112" text-anchor="end">1,600</text>
+          <line x1="58" x2="64" y1="176" y2="176" stroke="#9AA2AE"/><text x="52" y="180" text-anchor="end">800</text>
+          <line x1="58" x2="64" y1="232" y2="232" stroke="#9AA2AE"/><text x="52" y="236" text-anchor="end">320</text>
+          <line x1="58" x2="64" y1="278" y2="278" stroke="#9AA2AE"/><text x="52" y="282" text-anchor="end">120</text>
+        </g>
+        <g font-size="13.5">
+          <rect x="0" y="334" width="10" height="10" rx="2" fill="#E8742A"/><text x="16" y="343" fill="#4A515B">Combined cost 211.6 a year</text>
+          <rect x="210" y="334" width="10" height="10" rx="2" fill="#2F3640"/><text x="226" y="343" fill="#4A515B">Capital held 517 (was 646)</text>
+        </g>
+      </svg>
+      <p class="tcap">Test case built from public NOAA disaster data. Layer prices are indicative, fitted to sample quotes.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>&minus;19%</b><span>combined yearly cost of the recommended programme against the current tower</span></div>
+    <div class="stat"><b>&minus;20%</b><span>capital the insurer still holds, at the same 1-in-200 standard</span></div>
+    <div class="stat"><b>&minus;4.4%</b><span>expected cost of large-loss cover when bought quarterly as market prices change</span></div>
+    <div class="stat"><b>&asymp; 5 s</b><span>for a full review of 200,000 simulated years and every programme</span></div>
+  </div>
+  <p class="basis">Figures from the sample review of a fictional property insurer whose losses follow 30 years of NOAA billion-dollar disaster records. Your results depend on your own losses, programme and quotes.</p>
+</div></section>
+
+<section id="answers"><div class="wrap">
+  <p class="kicker">What it answers</p>
+  <h2>Three buying questions, one clear scale</h2>
+  <p class="lead">Premium, recoveries, reinstatements, commission and capital are usually compared in separate spreadsheets. The engine puts them on one yearly figure, so the trade-offs are visible at a glance.</p>
+  <div class="g3">
+    <div class="card"><p class="q">Which programme?</p><h3>Rank every option on combined cost</h3><p>Your current programme, the alternatives you or your broker propose, and indicative towers the engine builds at standard return periods, all priced and simulated the same way.</p><div class="ans">Sample case: <b>quota share 20% plus tower</b> ranks first, 50.8 a year below the current tower.</div></div>
+    <div class="card"><p class="q">How much capital?</p><h3>See the capital each option frees</h3><p>Capital at the level you choose (for example 1-in-200, as value at risk or tail value at risk), plus checks against your risk appetite and available capital.</p><div class="ans">Sample case: capital falls from <b>646 to 517</b>, and the programme stays within appetite.</div></div>
+    <div class="card"><p class="q">When to buy?</p><h3>Plan seasonal buying</h3><p>A quarter-by-quarter plan for large-loss cover that follows market prices and the losses already incurred, compared with buying the best fixed cover once a year.</p><div class="ans">Sample case: <b>4.4% lower</b> expected cost of the seasonal cover.</div></div>
+  </div>
+</div></section>
+
+<section id="example" class="gray"><div class="wrap">
+  <p class="kicker">Example</p>
+  <h2>A sample insurer's options, side by side</h2>
+  <p class="lead">Each point is one programme. Further left holds less capital; lower costs less in total, so the best programmes sit toward the lower left. Select a point to see its figures.</p>
+  <div class="ex">
+    <div class="panel">
+      <h3>Capital held against combined yearly cost</h3><p class="sub">USD millions · fictional insurer built from public NOAA data</p>
+      <svg id="fr" viewBox="0 0 640 400" font-family="Fira Sans, system-ui, sans-serif" role="img" aria-label="Efficient frontier chart of the sample insurer's programmes"></svg>
+      <div class="legend"><span><i style="background:#E8742A"></i>Recommended</span><span><i style="background:#2F3640"></i>Insurer's programmes</span><span><i style="background:#fff;border:2px solid #5B6470"></i>Indicative towers built by the engine</span></div>
+      <div class="pick" id="pick" aria-live="polite"></div>
+    </div>
+    <div>
+      <table class="cmp">
+        <thead><tr><th>Programme</th><th>Net cost</th><th>Capital</th><th>Combined</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+      <p class="note">Combined cost = net reinsurance cost (premium and reinstatement premiums, less commission and expected recoveries) + 10% cost of capital &times; capital held at 1-in-200. Prices are indicative, fitted to sample quotes, and are not offers.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="season">
+    <div>
+      <p class="kicker">Seasonal strategy</p>
+      <h2>Buy cover when it is good value</h2>
+      <p class="lead">Reinsurance prices move with the market. The engine plans large-loss cover quarter by quarter: buy when prices are good value, wait when they are high, and fix cover to year end when that pays. It also weighs the losses already incurred against your yearly budget.</p>
+      <p style="color:#C9CED6;font-size:15.5px;margin:0">In the sample case the plan lowers the expected cost of the cover by 4.4% against buying the best fixed cover once a year.</p>
+    </div>
+    <div>
+      <div class="qbar" id="qbar">
+        <div class="qb"><div class="ql">Q1 · hard</div><div class="qs">Prices high: keep the losses, wait</div><div class="meter"><i style="width:0%"></i></div><div class="qp">No cover bought</div></div>
+        <div class="qb"><div class="ql">Q2 · hard</div><div class="qs">Still high: keep waiting</div><div class="meter"><i style="width:0%"></i></div><div class="qp">No cover bought</div></div>
+        <div class="qb"><div class="ql">Q3 · calm</div><div class="qs">Good value: buy and fix it to year end</div><div class="meter"><i style="width:100%"></i></div><div class="qp">975 xs 525 per quarter</div></div>
+        <div class="qb"><div class="ql">Q4</div><div class="qs">Covered at the Q3 price</div><div class="meter"><i style="width:100%"></i></div><div class="qp">975 xs 525 continues</div></div>
+      </div>
+      <p style="font-size:13.5px;color:#98A2AE;margin:12px 0 0">One path through the year from the sample insurer's plan, with no large losses so far. The review shows the choice for every quarter, market state and level of losses already incurred.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="flow"><div class="wrap">
+  <p class="kicker">Where it fits</p>
+  <h2>Beside your cat model, not instead of it</h2>
+  <p class="lead">Your catastrophe model and capital platform keep doing what they do. The engine takes their output, or your claims history, and answers the buying question on top.</p>
+  <svg viewBox="0 0 1100 300" font-family="Fira Sans, system-ui, sans-serif" role="img" aria-label="Diagram: inputs flow into the engine, which produces the programme review">
+    <g font-size="15">
+      <rect x="0" y="14" width="300" height="76" rx="9" fill="#F7F8FA" stroke="#C9CED6"/><text x="20" y="46" font-weight="600" fill="#1F2226">Your losses</text><text x="20" y="70" fill="#4A515B" font-size="14">claims history or cat model YELT</text>
+      <rect x="0" y="112" width="300" height="76" rx="9" fill="#F7F8FA" stroke="#C9CED6"/><text x="20" y="144" font-weight="600" fill="#1F2226">Your programmes</text><text x="20" y="168" fill="#4A515B" font-size="14">QS, per-risk, per-event, aggregate</text>
+      <rect x="0" y="210" width="300" height="76" rx="9" fill="#F7F8FA" stroke="#C9CED6"/><text x="20" y="242" font-weight="600" fill="#1F2226">Broker quotes and settings</text><text x="20" y="266" fill="#4A515B" font-size="14">rates on line, capital level, appetite</text>
+      <path d="M300 52 C350 52 350 150 392 150M300 150H392M300 248 C350 248 350 150 392 150" fill="none" stroke="#9AA2AE" stroke-width="2"/>
+      <rect x="400" y="70" width="300" height="160" rx="12" fill="#2F3640"/><rect x="400" y="70" width="300" height="6" rx="3" fill="#E8742A"/>
+      <text x="550" y="130" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">Reinsurance Strategy</text><text x="550" y="156" fill="#fff" font-size="19" font-weight="600" text-anchor="middle">Engine</text>
+      <text x="550" y="190" fill="#C9CED6" font-size="14" text-anchor="middle">simulates, prices and compares</text>
+      <path d="M700 150H790M790 52V248M790 52H800M790 150H800M790 248H800" fill="none" stroke="#E8742A" stroke-width="2"/>
+      <rect x="800" y="14" width="300" height="76" rx="9" fill="#FDEBDD" stroke="#F4C8A6"/><text x="820" y="46" font-weight="600" fill="#1F2226">Programme ranking</text><text x="820" y="70" fill="#4A515B" font-size="14">combined cost, capital, appetite</text>
+      <rect x="800" y="112" width="300" height="76" rx="9" fill="#FDEBDD" stroke="#F4C8A6"/><text x="820" y="144" font-weight="600" fill="#1F2226">Indicative towers</text><text x="820" y="168" fill="#4A515B" font-size="14">priced from your own quotes</text>
+      <rect x="800" y="210" width="300" height="76" rx="9" fill="#FDEBDD" stroke="#F4C8A6"/><text x="820" y="242" font-weight="600" fill="#1F2226">Seasonal buying plan</text><text x="820" y="266" fill="#4A515B" font-size="14">quarter by quarter, with reasons</text>
+    </g>
+  </svg>
+  <p class="note" style="margin-top:18px">Works with year loss tables exported from Moody's RMS, Verisk or your own model, alongside capital tools such as Igloo or ReMetrica. Names are trademarks of their owners; no affiliation is implied.</p>
+</div></section>
+
+<section id="how" class="gray"><div class="wrap">
+  <p class="kicker">How it works</p>
+  <h2>From your workbook to a programme review</h2>
+  <div class="steps">
+    <div class="step"><h3>Fill in the workbook</h3><p>One Excel file: company settings, lines of business, your loss history or cat model year loss table, and the programmes to compare with their quotes.</p></div>
+    <div class="step"><h3>Upload it</h3><p>Sign in to the trial site with your access key and drop the workbook in. The engine checks every tab and tells you, in plain words, if anything needs fixing.</p></div>
+    <div class="step"><h3>Read the review</h3><p>Usually within a minute: a PDF review for your board and broker, and a CSV of every programme's figures for your own analysis.</p></div>
+  </div>
+</div></section>
+
+<section id="review"><div class="wrap">
+  <div class="g2" style="align-items:start;gap:48px">
+    <div>
+      <p class="kicker">What you receive</p>
+      <h2>A review your board and broker can follow</h2>
+      <div class="thumbs"><img src="assets/review-1.jpg" alt="" width="170" height="240"><img src="assets/review-2.jpg" alt="" width="170" height="240"><img src="assets/review-3.jpg" alt="" width="170" height="240"></div>
+      <p class="pill">Sample review on request</p>
+      <p style="color:var(--ink2);margin:0 0 18px">The sample insurer's full review is sent by e-mail on request.</p>
+      <a class="btn line" href="mailto:info.reinsurance@vtt-tech.com?subject=Sample%20review%3A%20Reinsurance%20Strategy%20Engine&amp;body=Please%20send%20me%20the%20sample%20reinsurance%20programme%20review.%0A%0ACompany%3A%20%0AName%3A%20%0AJob%20title%3A%20">Request the sample review</a>
+    </div>
+    <ul class="ticks">
+      <li><b>Programme ranking</b> on combined yearly cost, with the saving against your current programme</li>
+      <li><b>Capital and appetite checks</b> for every option, at the level and measure you choose</li>
+      <li><b>Efficient frontier</b> of capital held against combined cost</li>
+      <li><b>Indicative towers</b> at standard return periods, priced layer by layer from your own quotes</li>
+      <li><b>Seasonal buying plan</b> for large-loss cover, quarter by quarter</li>
+      <li><b>Layer detail:</b> expected recoveries, reinstatement premiums and how often each layer is reached</li>
+      <li><b>Calibration notes</b> showing how your losses were modelled and checked</li>
+      <li><b>CSV of every figure</b> for your own models and board papers</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <p class="kicker">Built to be checked</p>
+  <h2>Figures you can defend</h2>
+  <p class="lead">Reinsurance decisions are reviewed by boards, regulators and reinsurers. Every review is built so its figures can be traced and reproduced.</p>
+  <div class="chk">
+    <div><span class="ic"></span><div><h3>Tail checked two ways</h3><p>The simulated tail is checked against an exact calculation, so the 1-in-200 figure does not rest on simulation alone.</p></div></div>
+    <div><span class="ic"></span><div><h3>Same data, same answer</h3><p>A review run twice on the same workbook gives the same figures, to the last digit.</p></div></div>
+    <div><span class="ic"></span><div><h3>Standard treaty terms</h3><p>Quota share, per-risk and per-event excess of loss with reinstatements, and aggregate covers, applied in the usual order.</p></div></div>
+    <div><span class="ic"></span><div><h3>Prices from your market</h3><p>Indicative prices are fitted to the quotes you enter, layer by layer, and always labelled as indicative.</p></div></div>
+  </div>
+</div></section>
+
+<section id="trial" class="gray"><div class="wrap">
+  <div class="g2" style="align-items:start;gap:48px">
+    <div>
+      <p class="kicker">Free trial</p>
+      <h2>Request a 14-day trial</h2>
+      <p class="lead" style="font-size:18px">Tell us about your company and the portfolio you would like to review. We reply with an access key and the client workbook.</p>
+      <ul class="ticks">
+        <li>Up to 10 programme reviews on your own data</li>
+        <li>PDF review and CSV results to keep</li>
+        <li>Portfolio-level figures only: no policyholder names or personal data</li>
+        <li>Your files are deleted when the trial ends</li>
+      </ul>
+    </div>
+    <form class="req" id="reqForm">
+      <div class="fg">
+        <div><label for="fCo">Company</label><input id="fCo" required autocomplete="organization"></div>
+        <div><label for="fName">Your name</label><input id="fName" required autocomplete="name"></div>
+        <div><label for="fRole">Job title</label><input id="fRole" autocomplete="organization-title"></div>
+        <div><label for="fMail">Work e-mail</label><input id="fMail" type="email" required autocomplete="email"></div>
+        <div><label for="fCountry">Country</label><input id="fCountry" autocomplete="country-name"></div>
+        <div><label for="fType">Company type</label><select id="fType"><option>Insurer</option><option>MGA</option><option>Captive</option><option>Reinsurer</option><option>Reinsurance broker</option><option>Other</option></select></div>
+        <div class="full"><label for="fData">Loss data you can use</label><select id="fData"><option>Claims history (large losses by year)</option><option>Cat model year loss table (YELT)</option><option>Both</option><option>Not sure yet</option></select></div>
+        <div class="full"><label for="fLines">Lines of business to review</label><input id="fLines" placeholder="e.g. property catastrophe, motor, marine"></div>
+        <div class="full"><label for="fMsg">Anything else</label><textarea id="fMsg"></textarea></div>
+        <div class="full"><label class="consent"><input type="checkbox" id="fOk" required> <span>I agree that Viscous Time Technologies may contact me about this request, as described in the <a href="https://trial.reinsurance.vtt-tech.com/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label></div>
+        <div class="full"><button class="btn primary" type="submit">Send request</button>
+          <p class="dnote">Your e-mail program opens with the request filled in. You can also write to <a href="mailto:info.reinsurance@vtt-tech.com">info.reinsurance@vtt-tech.com</a>.</p></div>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <p class="kicker">Questions</p>
+  <h2>Questions reinsurance buyers ask</h2>
+  <div style="margin-top:20px">
+    <details><summary>Does it replace our cat model or capital model?</summary><p>No. Your cat model keeps producing the year loss table and your capital platform keeps your full capital view. The engine adds the buying decision: which programme, at what attachment, and when to buy.</p></details>
+    <details><summary>What data do we need for the trial?</summary><p>Either your large losses by year (date, line and amount, ideally ten years or more) or a year loss table from your cat model, plus the programmes you want to compare and any quotes you have. Everything goes into one Excel workbook, with an example filled in.</p></details>
+    <details><summary>Which treaty types are covered?</summary><p>Quota share with commission, per-risk excess of loss, per-event excess of loss with reinstatements, and aggregate excess of loss, combined into towers in the usual order.</p></details>
+    <details><summary>Are the indicative prices real quotes?</summary><p>No. They are fitted to the quotes you enter, layer by layer, and help you compare structures before going to market. They are always labelled as indicative, and they are not offers.</p></details>
+    <details><summary>How long does a review take?</summary><p>Usually under a minute for 200,000 simulated years and every programme in the workbook.</p></details>
+    <details><summary>Who can see our data?</summary><p>Only the engine, to run your reviews. We accept portfolio-level figures only, never sell or share them, and delete your files when the trial ends. Each uploaded workbook is removed as soon as its review is done.</p></details>
+    <details><summary>Can it run inside our own environment?</summary><p>Yes, in a pilot or under licence, on your own servers, with your cat model output read directly.</p></details>
+    <details><summary>How is it priced?</summary><p>The trial is free. Pilots and licences are quoted on request; write to <a href="mailto:info.reinsurance@vtt-tech.com">info.reinsurance@vtt-tech.com</a>.</p></details>
+    <details><summary>Is the insurer in the example real?</summary><p>No. It is a fictional property insurer whose losses follow 30 years of public NOAA billion-dollar disaster records, with sample quotes. The trial shows the same views with your own data.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fl">
+    <div><b>Reinsurance Strategy Engine</b><br>by Viscous Time Technologies<br>Built on patent-pending methods.</div>
+    <div><a href="mailto:info.reinsurance@vtt-tech.com">info.reinsurance@vtt-tech.com</a><br><a href="https://trial.reinsurance.vtt-tech.com/">Trial sign-in</a> · <a href="https://trial.reinsurance.vtt-tech.com/terms">Trial terms</a> · <a href="https://trial.reinsurance.vtt-tech.com/privacy">Privacy notice</a><br><a href="https://vtt-tech.com/">vtt-tech.com</a></div>
+  </div>
+  <p class="src">Example data: NOAA National Centers for Environmental Information (2024), U.S. Billion-Dollar Weather and Climate Disasters, scaled to a fictional insurer. Moody's RMS, Verisk, Igloo and ReMetrica are trademarks of their respective owners.</p>
+</div></footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // sample insurer, v1.2.2 engine (USD M); n = name, g = built by the engine, nc = net reinsurance cost, cap = capital at 1-in-200, tc = combined cost
+  const P = [
+    {n:"Current tower",g:0,pr:307,nc:197.8,cap:645.8,tc:262.4,cur:1},
+    {n:"Higher retention",g:0,pr:229,nc:140.7,cap:799.2,tc:220.6},
+    {n:"Quota share 20% plus tower",g:0,pr:685.6,nc:159.9,cap:516.6,tc:211.6,best:1},
+    {n:"Tower plus aggregate cover",g:0,pr:313,nc:202.4,cap:580.0,tc:260.4},
+    {n:"Tower 1-in-5 to 1-in-100",g:1,pr:260.4,nc:158.1,cap:707.7,tc:228.8},
+    {n:"Tower 1-in-10 to 1-in-100",g:1,pr:195.0,nc:121.5,cap:946.2,tc:216.2},
+    {n:"Tower 1-in-20 to 1-in-100",g:1,pr:131.1,nc:83.7,cap:1293.0,tc:213.0},
+    {n:"Tower 1-in-50 to 1-in-100",g:1,pr:46.8,nc:30.8,cap:2069.9,tc:237.8}
+  ];
+  const NONE = {n:"No reinsurance",nc:0,cap:2961.8,tc:296.2};
+  const cur = P.find(p => p.cur);
+  const f1 = v => v.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const f0 = v => Math.round(v).toLocaleString('en-US');
+  // table
+  $('cmpBody').innerHTML = [...P.filter(p => !p.g), NONE].map(p =>
+    `<tr class="${p.best ? 'best' : ''}"><td>${p.n}</td><td>${f1(p.nc)}</td><td>${f0(p.cap)}</td><td class="tc">${f1(p.tc)}</td></tr>`).join('');
+  // chart
+  const W = 640, H = 400, L = 62, R = 20, T = 18, B = 50, x0 = 400, x1 = 2200, y0 = 200, y1 = 270;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  let g = '';
+  for (let v = 200; v <= 270; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6E9ED"/><text x="${L - 10}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="#6B7380">${v}</text>`;
+  for (let v = 500; v <= 2100; v += 400) g += `<text x="${X(v)}" y="${H - B + 22}" text-anchor="middle" font-size="12" fill="#6B7380">${v.toLocaleString('en-US')}</text>`;
+  g += `<text x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle" font-size="12.5" fill="#4A515B">Capital held at 1-in-200</text>`;
+  g += `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#4A515B">Combined yearly cost</text>`;
+  g += `<line x1="${X(cur.cap)}" y1="${Y(cur.tc)}" x2="${X(516.6) + 9}" y2="${Y(211.6) - 9}" stroke="#C55A14" stroke-width="1.5" marker-end="url(#ah)"/>`;
+  P.forEach((p, i) => {
+    const fill = p.best ? '#E8742A' : p.g ? '#fff' : '#2F3640', st = p.g ? '#5B6470' : p.best ? '#C55A14' : '#2F3640';
+    g += `<g class="pt" data-i="${i}" tabindex="0" role="button" aria-label="${p.n}"><circle cx="${X(p.cap)}" cy="${Y(p.tc)}" r="16" fill="transparent"/><circle class="dot" cx="${X(p.cap)}" cy="${Y(p.tc)}" r="${p.best ? 9 : 7}" fill="${fill}" stroke="${st}" stroke-width="2"/></g>`;
+  });
+  g += `<text x="${X(cur.cap) + 12}" y="${Y(cur.tc) - 10}" font-size="13" fill="#2F3640" font-weight="600">Current tower</text>`;
+  g += `<text x="${X(516.6) + 14}" y="${Y(211.6) + 22}" font-size="13" fill="#C55A14" font-weight="600">Recommended</text>`;
+  $('fr').innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C55A14"/></marker></defs>` + g;
+  const show = i => {
+    const p = P[i], d = cur.tc - p.tc;
+    $('pick').innerHTML = `<b>${p.n}</b>${p.g ? ' <span style="color:#6B7380;font-size:14px">· built by the engine</span>' : ''}
+      <div class="kv"><div><strong>${f1(p.pr)}</strong>Premium</div><div><strong>${f1(p.nc)}</strong>Net reinsurance cost</div><div><strong>${f0(p.cap)}</strong>Capital held</div><div><strong style="color:#C55A14">${f1(p.tc)}</strong>Combined cost${p.cur ? '' : `, ${d >= 0 ? f1(d) + ' below' : f1(-d) + ' above'} current`}</div></div>`;
+    document.querySelectorAll('#fr .pt .dot').forEach((c, k) => c.setAttribute('stroke-width', k === i ? 4 : 2));
+  };
+  document.querySelectorAll('#fr .pt').forEach(el => {
+    const i = +el.dataset.i;
+    el.addEventListener('click', () => show(i)); el.addEventListener('mouseenter', () => show(i));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
+  });
+  show(P.findIndex(p => p.best));
+
+  // trial request: opens the visitor's e-mail program with the request filled in
+  $('reqForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const body = [`Company: ${v('fCo')}`, `Name: ${v('fName')}`, `Job title: ${v('fRole')}`, `Work e-mail: ${v('fMail')}`, `Country: ${v('fCountry')}`,
+      `Company type: ${v('fType')}`, `Loss data: ${v('fData')}`, `Lines of business: ${v('fLines')}`, '', v('fMsg'), '', 'I agree that Viscous Time Technologies may contact me about this request.'].join('\n');
+    location.href = `mailto:info.reinsurance@vtt-tech.com?subject=${encodeURIComponent('Trial request: Reinsurance Strategy Engine - ' + v('fCo'))}&body=${encodeURIComponent(body)}`;
+  });
+})();
+</script>
+<script>(function(){try{if(location.hostname!=="reinsurance.vtt-tech.com"||navigator.doNotTrack==="1")return;var b=JSON.stringify({s:"reinsurance",p:location.pathname,r:document.referrer,w:screen.width,t:(Intl.DateTimeFormat().resolvedOptions().timeZone||""),l:navigator.language||""});if(navigator.sendBeacon){navigator.sendBeacon("https://stats.vtt-tech.com/h",b)}else{fetch("https://stats.vtt-tech.com/h",{method:"POST",body:b,keepalive:true,mode:"no-cors"})}}catch(e){}})();</script>
+</body>
+</html>
