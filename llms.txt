@@ -1,6 +1,10 @@
 # Reinsurance Strategy Engine by Viscous Time Technologies
 
-> Reinsurance optimisation software for insurers, MGAs and captives. It compares the current reinsurance programme with quota share and excess-of-loss alternatives on one yearly figure, the combined cost: net reinsurance cost (premium and reinstatement premiums, less commission and expected recoveries) plus the cost of the capital the insurer still has to hold. It works from the insurer's own large-loss history or from a cat model year loss table (YELT).
+> Independent reinsurance analysis software for insurance companies, MGAs, syndicates and captives, and the reinsurance brokers who advise them. Viscous Time Technologies does not sell insurance or reinsurance; the engine evaluates the risk and every programme the company could buy. It compares the current reinsurance programme with quota share and excess-of-loss alternatives on one yearly figure, the combined cost: net reinsurance cost (premium and reinstatement premiums, less commission and expected recoveries) plus the cost of the capital the insurer still has to hold. It works from the insurer's own large-loss history or from a cat model year loss table (YELT).
+
+## Executive summary
+
+- [Executive summary (PDF, 2 pages)](https://reinsurance.vtt-tech.com/assets/Reinsurance_Strategy_Engine_Executive_Summary.pdf)
 
 ## What it does
 
