@@ -4,7 +4,7 @@
 
 ## Executive summary
 
-- [Executive summary (PDF, 2 pages)](https://reinsurance.vtt-tech.com/assets/Reinsurance_Strategy_Engine_Executive_Summary.pdf)
+- [Executive summary (PDF, 3 pages)](https://reinsurance.vtt-tech.com/assets/Reinsurance_Strategy_Engine_Executive_Summary.pdf)
 
 ## What it does
 
@@ -27,6 +27,11 @@
 - Seasonal buying plan: 4.4% lower expected cost of large-loss cover than buying the best fixed cover once a year.
 - A full review of 200,000 simulated years and every programme takes about 5 seconds.
 
+## Tested against common buying rules
+
+- On 150 simulated insurers whose true risk is known, the engine's choices had a 15% lower combined yearly cost than keeping the current programme and 5% lower than the best of four common buying rules (lowest premium, lowest expected reinsurance cost, least capital); it chose the best available programme for 3 in 4 insurers and came within 1% of the best possible choice on average.
+- On the sample insurer, calibrated on past years and tested on later years without retuning (renewals 2010 to 2024 on the NOAA storm record), its choices cost 29% less than the current tower.
+
 ## Who it is for
 
 - Chief risk officers, reinsurance buyers and actuarial teams at insurers, MGAs and captives, and reinsurance brokers.
@@ -35,7 +40,7 @@
 
 - Free 14-day hosted trial with up to 10 programme reviews on the insurer's own data, using one Excel workbook. Trials are requested by e-mail; each company receives its own access key.
 - Portfolio-level figures only (no policyholder names or personal data); files are deleted when the trial ends.
-- Pilots and licences are quoted on request.
+- Pilots and licences are quoted on request; licences include updates and support by e-mail, any day.
 - Product page: https://reinsurance.vtt-tech.com/
 - Company: https://vtt-tech.com/
 - Contact: info.reinsurance@vtt-tech.com
